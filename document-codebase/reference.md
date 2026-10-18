@@ -146,6 +146,8 @@ Signals are hints. The current tree wins when they disagree.
 
 **Do not:** paste implementations, or restate component boxes that the HLD already drew.
 
+**Also:** when the user asks for class relationships (association, aggregation, composition, dependency), design principles (DRY, YAGNI, KISS, SOLID), or UML (class, use case, sequence, activity, state machine), follow [lld-uml.md](lld-uml.md). Those pages sit next to this LLD page. They do not replace it.
+
 ## GraphQL
 
 **Signals:** `schema.graphql`, `*.graphqls`, `*.graphql`, gqlgen, graphql-go, Apollo, Yoga, Pothos, Nexus, Strawberry, Graphene, Ariadne, Hot Chocolate, Absinthe, Tartiflette, a `graphql` dependency used by the server.
@@ -170,4 +172,4 @@ When you write more than one topic page, add `docs/architecture.md`:
 
 Link that index from the README. When a commands page was written, link it from `docs/architecture.md` and the README list.
 
-System design, HLD, LLD, database design, and GraphQL are topic pages, not extra copies of the index. Link each one from `docs/architecture.md` when it was written. Share one flowchart across those pages only as a link back to the index; each topic page keeps the diagram the playbook names. Write a design page only when the user asked for that topic.
+System design, HLD, LLD, database design, GraphQL, class relationships, design principles, and UML are topic pages, not extra copies of the index. Link each one from `docs/architecture.md` when it was written. Share one flowchart across those pages only as a link back to the index; each topic page keeps the diagram the playbook names. A sequence or state figure that LLD and UML both need is drawn once; the other page links to it ([lld-uml.md](lld-uml.md)). Write a design page only when the user asked for that topic.

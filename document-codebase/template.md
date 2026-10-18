@@ -61,5 +61,9 @@ sequenceDiagram
 | What nests inside a message or schema? | `flowchart TD` with the parent type as the root |
 | Which rows reference which rows? | Mermaid `erDiagram` |
 | Which status follows which status? | `stateDiagram-v2` |
+| How do types relate (association, aggregation, composition, dependency)? | `classDiagram` — see [lld-uml.md](lld-uml.md) |
+| Who uses which use case? | `flowchart LR` with actor and use-case nodes — see [lld-uml.md](lld-uml.md) |
+| Which decisions does one function take? | Activity `flowchart TD` |
+| Which principle does this type follow? | One small `flowchart` or `classDiagram` per principle, plus a code citation |
 
 Prefer one diagram that matches the code over three that repeat it.
