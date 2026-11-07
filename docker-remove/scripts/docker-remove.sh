@@ -7,22 +7,26 @@ usage() {
 Usage:
   docker-remove.sh [--volumes] <container>...
   docker-remove.sh --compose [--volumes] [compose-file]
+  docker-remove.sh --images
 
 Stop running targets, then remove them.
   --compose   Tear down the Compose project (docker compose down)
   --volumes   Also remove anonymous/named volumes attached to the tear-down
+  --images    Force-remove all local images: docker rmi -f $(docker images -q)
   -h, --help  Show this help
 EOF
 }
 
 COMPOSE=0
 VOLUMES=0
+IMAGES=0
 TARGETS=()
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --compose) COMPOSE=1; shift ;;
     --volumes) VOLUMES=1; shift ;;
+    --images) IMAGES=1; shift ;;
     -h|--help) usage; exit 0 ;;
     --) shift; break ;;
     -*)
@@ -60,6 +64,24 @@ find_compose_file() {
   done
   return 1
 }
+
+if [[ "$IMAGES" -eq 1 ]]; then
+  if [[ "$COMPOSE" -eq 1 || "$VOLUMES" -eq 1 || ${#TARGETS[@]} -gt 0 ]]; then
+    echo "--images cannot be combined with other targets or flags" >&2
+    exit 2
+  fi
+  ids="$(docker images -q)"
+  if [[ -z "$ids" ]]; then
+    echo "No images to remove."
+    exit 0
+  fi
+  echo "Force-removing all local images..."
+  # Intentionally matches: docker rmi -f $(docker images -q)
+  # shellcheck disable=SC2046
+  docker rmi -f $(docker images -q)
+  echo "Done."
+  exit 0
+fi
 
 if [[ "$COMPOSE" -eq 1 ]]; then
   compose_file=""

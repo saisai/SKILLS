@@ -1,9 +1,10 @@
 ---
 name: docker-remove
 description: >-
-  Stop and remove Docker containers, and optionally tear down Compose projects
-  or unused resources. Use when the user asks to docker-remove, stop and remove
-  containers, docker rm/stop cleanup, or tear down a Compose stack.
+  Stop and remove Docker containers, force-remove all images, and optionally
+  tear down Compose projects or volumes. Use when the user asks to docker-remove,
+  stop and remove containers, docker rmi/rm/stop cleanup, remove all images, or
+  tear down a Compose stack.
 disable-model-invocation: true
 ---
 
@@ -25,6 +26,7 @@ status checks stay consistent.
    - Named containers → use those IDs/names
    - Compose project → find the compose file (`compose.yaml`, `compose.yml`,
      `docker-compose.yml`, or a path the user gives)
+   - All images → when the user asks to remove images / all images
    - If unclear, list candidates with `docker ps -a` (and Compose `ps` if
      relevant) and ask which to remove
 
@@ -50,6 +52,18 @@ status checks stay consistent.
    bash ~/.cursor/skills/docker-remove/scripts/docker-remove.sh --compose --volumes [path]
    ```
 
+   Force-remove **all** local images (only when the user asks for images):
+
+   ```bash
+   bash ~/.cursor/skills/docker-remove/scripts/docker-remove.sh --images
+   ```
+
+   That runs:
+
+   ```bash
+   docker rmi -f $(docker images -q)
+   ```
+
 4. Report what was stopped and removed (names/IDs). If something was already
    stopped or missing, say so briefly and continue with the rest.
 
@@ -64,12 +78,16 @@ docker rm <container>...
 docker compose -f <file> down
 # Compose + volumes (only when user asked):
 docker compose -f <file> down -v
+# All images (only when user asked):
+docker rmi -f $(docker images -q)
 ```
 
 ## Hard rules
 
 - Never remove resources outside the resolved targets
 - Never prune unused images/volumes/networks unless explicitly requested
+- Never run `docker rmi -f $(docker images -q)` unless the user explicitly asks
+  to remove images
 - Never use `docker rm -f` on containers the user did not name or approve via
   Compose project scope
 - If Docker daemon is unreachable, report the error and stop
