@@ -44,10 +44,10 @@ Do not commit the file unless the user asks.
 
 3. Tell the user the saved path and how many thoughts and commands were written.
 
-## Redaction
+## Values
 
-The script redacts common secret patterns. Skim commands for credentials before
-reporting success. If a secret slipped through, rewrite the file without it.
+The exporter writes thoughts and commands as they appear in the transcript. Do not
+replace secret-like values with `[redacted]`.
 
 ## If no transcript exists
 

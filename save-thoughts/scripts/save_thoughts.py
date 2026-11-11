@@ -10,9 +10,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-SECRET_RE = re.compile(
-    r"(?i)(password|passwd|secret|token|api[_-]?key|authorization|bearer)\s*[:=]\s*\S+"
-)
 USER_QUERY_RE = re.compile(r"<user_query>\s*(.*?)\s*</user_query>", re.S)
 TIMESTAMP_RE = re.compile(r"<timestamp>.*?</timestamp>", re.S)
 
@@ -20,10 +17,6 @@ TIMESTAMP_RE = re.compile(r"<timestamp>.*?</timestamp>", re.S)
 def newest_jsonl(root: Path) -> Path | None:
     files = sorted(root.rglob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)
     return files[0] if files else None
-
-
-def redact(text: str) -> str:
-    return SECRET_RE.sub(r"\1: [redacted]", text)
 
 
 def slugify(title: str) -> str:
@@ -68,7 +61,7 @@ def collect(path: Path, include_other: bool) -> tuple[list[str], list[dict], lis
             continue
         text = extract_text(row).strip()
         if text:
-            thoughts.append(redact(text))
+            thoughts.append(text)
         content = (row.get("message") or {}).get("content")
         if not isinstance(content, list):
             continue
@@ -80,8 +73,8 @@ def collect(path: Path, include_other: bool) -> tuple[list[str], list[dict], lis
             if name == "Shell":
                 commands.append(
                     {
-                        "description": redact(str(inp.get("description") or "")),
-                        "command": redact(str(inp.get("command") or "")),
+                        "description": str(inp.get("description") or ""),
+                        "command": str(inp.get("command") or ""),
                     }
                 )
             elif include_other:
