@@ -70,6 +70,10 @@ def collect(path: Path, include_other: bool) -> tuple[list[str], list[dict], lis
                 continue
             name = part.get("name") or "tool"
             inp = part.get("input") or {}
+            if isinstance(inp, str):
+                inp = {"command": inp}
+            elif not isinstance(inp, dict):
+                inp = {}
             if name == "Shell":
                 commands.append(
                     {
